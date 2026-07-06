@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#fff8ea">
+<title>ورقة صغيرة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #fff8ea;
+  --paper2: #f4e7c6;
+  --ink: #17130f;
+  --muted: #6e5d48;
+  --line: rgba(23, 19, 15, .16);
+  --pink: #ffd6df;
+  --blue: #d7efff;
+  --yellow: #ffe49b;
+  --green: #dff3cf;
+  --shadow: rgba(40, 27, 12, .18);
+  --safe: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 214, 223, .55), transparent 24%),
+    radial-gradient(circle at 85% 82%, rgba(215, 239, 255, .58), transparent 28%),
+    linear-gradient(135deg, var(--paper), var(--paper2));
+  color: var(--ink);
+  font-family: "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .44;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 19, 15, .06) 1px, transparent 1px);
+  background-size: 100% 34px, 34px 100%;
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  background:
+    repeating-linear-gradient(
+      -8deg,
+      transparent 0 18px,
+      rgba(23, 19, 15, .04) 18px 20px
+    );
+}
+
+#app {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  isolation: isolate;
+}
+
+.corner {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 3px solid rgba(23, 19, 15, .32);
+  pointer-events: none;
+  opacity: .65;
+}
+
+.corner.a {
+  top: 18px;
+  right: 18px;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 22px 0 0;
+}
+
+.corner.b {
+  left: 18px;
+  bottom: calc(18px + var(--safe));
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 22px;
+}
+
+.face-note {
+  position: absolute;
+  z-index: 4;
+  top: clamp(16px, 5vh, 36px);
+  left: clamp(16px, 5vw, 42px);
+  min-width: 86px;
+  max-width: 124px;
+  padding: 12px 12px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 16px 12px 18px 10px;
+  background: var(--blue);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink), 0 14px 24px var(--shadow);
+  pointer-events: none;
+  transform: rotate(-6deg);
+}
+
+.face-note::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 42px;
+  height: 18px;
+  border: 2px solid rgba(23, 19, 15, .26);
+  background: rgba(255, 255, 255, .56);
+  transform: translateX(-50%) rotate(8deg);
+}
+
+.face {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(16px, 4.1vw, 24px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.card {
+  position: relative;
+  width: min(650px, 92vw);
+  min-height: min(570px, 74vh);
+  padding: clamp(26px, 6vw, 46px);
+  border: 4px solid var(--ink);
+  border-radius: 18px 34px 22px 30px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .18)),
+    var(--paper);
+  box-shadow:
+    0 8px 0 var(--ink),
+    0 28px 60px var(--shadow);
+  transform: rotate(-.7deg);
+  z-index: 2;
+  overflow: hidden;
+  animation: enter .55s cubic-bezier(.16, 1.1, .22, 1) both;
+  transition: background .28s ease, transform .25s ease;
+}
+
+.card.special {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .24)),
+    #fff2b8;
+  box-shadow:
+    0 10px 0 var(--ink),
+    0 30px 68px rgba(40, 27, 12, .26);
+  transform: rotate(-.2deg) scale(1.01);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-3deg) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-.7deg) scale(1);
+  }
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  width: 80px;
+  height: 32px;
+  border: 2px solid rgba(23, 19, 15, .25);
+  background: rgba(255, 255, 255, .54);
+  z-index: 3;
+}
+
+.card::before {
+  right: 12%;
+  transform: rotate(-8deg);
+}
+
+.card::after {
+  left: 12%;
+  transform: rotate(9deg);
+}
+
+.topline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.note-area {
+  position: relative;
+  z-index: 2;
+  min-height: 315px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.message {
+  margin: 0;
+  width: 100%;
+  font-size: clamp(30px, 8.2vw, 58px);
+  line-height: 1.22;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  white-space: pre-line;
+  transition: transform .2s ease;
+}
+
+.message.small {
+  font-size: clamp(26px, 6.7vw, 46px);
+  line-height: 1.28;
+}
+
+.message.tiny {
+  font-size: clamp(21px, 5.6vw, 38px);
+  line-height: 1.36;
+}
+
+.message.gibberish {
+  font-size: clamp(22px, 6vw, 40px);
+  line-height: 1.55;
+  letter-spacing: .03em;
+  transform: rotate(-1deg);
+}
+
+.message.special-line {
+  font-size: clamp(24px, 6.4vw, 42px);
+  line-height: 1.35;
+  background: rgba(255,255,255,.36);
+  padding: 18px 16px;
+  border: 3px dashed var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 rgba(23,19,15,.22);
+}
+
+.cursor {
+  display: inline-block;
+  width: .12em;
+  height: .85em;
+  margin-inline-start: 5px;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateY(.13em);
+  animation: blink .75s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 14px;
+  place-items: center;
+  margin-top: 28px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.button {
+  min-width: 172px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 13px 20px 11px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 5px 0 var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.tap-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  cursor: pointer;
+}
+
+.dot {
+  position: absolute;
+  z-index: 5;
+  width: var(--s);
+  height: var(--s);
+  left: var(--x);
+  top: var(--y);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--c);
+  transform: translate(-50%, -50%) scale(.35);
+  animation: dot .7s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes dot {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.08);
+  }
+}
+
+.card.bump {
+  animation: bump .35s ease both;
+}
+
+@keyframes bump {
+  0% { transform: rotate(-.7deg) scale(1); }
+  45% { transform: rotate(.4deg) scale(1.018); }
+  100% { transform: rotate(-.7deg) scale(1); }
+}
+
+.card.softshake {
+  animation: softshake .38s ease both;
+}
+
+@keyframes softshake {
+  0%, 100% { transform: rotate(-.7deg) translateX(0); }
+  25% { transform: rotate(-1.4deg) translateX(-3px); }
+  60% { transform: rotate(.2deg) translateX(3px); }
+}
+
+.final {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(255, 248, 234, .78);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+
+.final.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.final-card {
+  width: min(590px, 92vw);
+  padding: 30px 24px 28px;
+  border: 4px solid var(--ink);
+  border-radius: 20px 34px 18px 28px;
+  background: var(--green);
+  box-shadow: 0 8px 0 var(--ink), 0 24px 50px var(--shadow);
+  text-align: center;
+  transform: rotate(.7deg);
+  animation: finalIn .55s cubic-bezier(.16, 1.1, .22, 1) both;
+}
+
+@keyframes finalIn {
+  from { opacity: 0; transform: translateY(22px) rotate(-2deg) scale(.95); }
+  to { opacity: 1; transform: translateY(0) rotate(.7deg) scale(1); }
+}
+
+.final-title {
+  margin: 0 0 14px;
+  font-size: clamp(34px, 9vw, 64px);
+  line-height: 1.08;
+  font-weight: 900;
+}
+
+.final-text {
+  margin: 0;
+  color: #2a2119;
+  font-size: clamp(19px, 5vw, 27px);
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.replay {
+  margin-top: 24px;
+  background: var(--blue);
+}
+
+@media (max-width: 520px) {
+  .face-note {
+    min-width: 78px;
+    max-width: 108px;
+    padding: 10px 10px 8px;
+  }
+
+  .face {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+}
+
+@media (max-height: 650px) {
+  .card {
+    min-height: 72vh;
+    padding: 22px;
+  }
+
+  .topline {
+    margin-bottom: 14px;
+  }
+
+  .note-area {
+    min-height: 240px;
+  }
+
+  .footer {
+    margin-top: 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main id="app">
+  <div class="corner a"></div>
+  <div class="corner b"></div>
+
+  <div class="face-note">
+    <span class="face" id="face">(^_^)</span>
+  </div>
+
+  <section class="card" id="card">
+    <div class="topline">
+      <div class="count" id="count">0 / 23</div>
+    </div>
+
+    <div class="note-area">
+      <p class="message" id="message"></p>
+    </div>
+
+    <div class="footer">
+      <p class="hint" id="hint"></p>
+      <button class="button" id="button">اضغطي على الورقة</button>
+    </div>
+  </section>
+
+  <div class="tap-layer" id="tapLayer" aria-label="اضغطي للمتابعة"></div>
+
+  <section class="final" id="final">
+    <div class="final-card">
+      <h1 class="final-title">خلصت الورقات</h1>
+      <p class="final-text">
+        إذا بدك، فيك تعيديها من الأول.
+      </p>
+      <button class="button replay" id="replay">من الأول</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const steps = [
+    { face: "(•ᴗ•)", text: "بتعرفي شو بقول الشاعر؟" },
+    { face: "(-_-)", text: "انا ما بعرف بصراحة بس بس يلا إن تصل متأخرا خير من ان لا تصل أبدا" },
+    { face: "(^_^)", text: "كل عام وإنت بخير" },
+    { face: "(•‿•)", text: "على قبال ال ٥ سنين" },
+    { face: "(o_o)", text: "اي مو ال ٥٠ سنه ٥ ما بعرف ليش" },
+    { face: "(⌐_⌐)", text: "هلا كنت لح أعمال هاد الرابط امبارح بس لأني بزنس مان ما لحقت" },
+    { face: "(•_•)", text: "ومع هيك..." },
+    { face: "(._.)", text: "شو كان بدي أقول كمان والله نسيت" },
+    { face: "(¬_¬)", text: "بس ما في شي تاني ممكن اكتبه" },
+    { face: "(⊙_☉)", text: "خيوبهقزويخسمصوبخحثوهىخيوب\nنبخيوقهيزيوهبحصزثةق" , gibberish: true},
+    { face: "(¬.¬)", text: "تمام، تذكرت كم جملة كمان" },
+    { face: "(•̀ᴗ•́)", text: "في شي كتير مهم لازم أقوله" },
+    { face: "(u_u)", text: "صح آنو انا بتركيا و إنتي بسوريا" },
+    { face: "(¬‿¬)", text: "بس بضل أكبر منك ب ٥ أيام" },
+    { face: "(•_•)", text: "مشان هيك لازم تحترمني" },
+    { face: "(°o°)", text: "أو أو أو أو" },
+    { face: "(•︵•)", text: "ما في شي اهددك فيه بصراحة مشان هيك ننسى آخر كم جمله" },
+    { face: "(^.^)", text: "تمام هي آخر جمله" },
+    { face: "(•_•)", text: "" , blank: true},
+    { face: "(≧▽≦)", text: "ههههه كتير بضحك انا مو بعرف ما في داعي تقليلي" },
+    { face: "(>_<)", text: "انا اسف كانت أسوء نكتة بعملها" },
+    { face: "(•_•)", text: "بس عنجد هي آخر جمله" },
+    { face: "(^_^)", text: "" , blank: true},
+    { face: "(•ᴗ•)", text: "كل عام وإنتي بألف خير\nالعيد الجاي يكون معك مليون دولار\nو تعطيني نصهم لإنه دعيتلك", special: true }
+  ];
+
+  const app = document.getElementById("app");
+  const card = document.getElementById("card");
+  const face = document.getElementById("face");
+  const message = document.getElementById("message");
+  const count = document.getElementById("count");
+  const hint = document.getElementById("hint");
+  const button = document.getElementById("button");
+  const tapLayer = document.getElementById("tapLayer");
+  const final = document.getElementById("final");
+  const replay = document.getElementById("replay");
+
+  const colors = ["#ffd6df", "#d7efff", "#ffe49b", "#dff3cf", "#fff8ea"];
+  let index = -1;
+  let typing = false;
+  let fullText = "";
+  let timer = null;
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function setStyle(step) {
+    message.className = "message";
+    card.classList.toggle("special", !!step.special);
+
+    if (step.gibberish) {
+      message.classList.add("gibberish");
+      return;
+    }
+
+    if (step.special) {
+      message.classList.add("special-line");
+      return;
+    }
+
+    if (step.text.length > 72) message.classList.add("tiny");
+    else if (step.text.length > 38) message.classList.add("small");
+  }
+
+  function type(text) {
+    clearTimeout(timer);
+    typing = true;
+    fullText = text;
+    message.textContent = "";
+
+    if (!text) {
+      typing = false;
+      return;
+    }
+
+    let i = 0;
+
+    function tick() {
+      message.textContent = text.slice(0, i);
+
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+      message.appendChild(cursor);
+
+      if (i >= text.length) {
+        typing = false;
+        return;
+      }
+
+      const char = text[i];
+      i++;
+
+      const delay =
+        char === "\n" ? 180 :
+        char === "." || char === "،" || char === "؟" ? 135 :
+        random(24, 48);
+
+      timer = setTimeout(tick, delay);
+    }
+
+    tick();
+  }
+
+  function skip() {
+    clearTimeout(timer);
+    message.textContent = fullText;
+    typing = false;
+  }
+
+  function bump(kind = "bump") {
+    card.classList.remove("bump", "softshake");
+    void card.offsetWidth;
+    card.classList.add(kind);
+  }
+
+  function dots(x, y, amount = 8) {
+    for (let i = 0; i < amount; i++) {
+      const el = document.createElement("i");
+      el.className = "dot";
+      el.style.setProperty("--x", x + "px");
+      el.style.setProperty("--y", y + "px");
+      el.style.setProperty("--s", random(7, 12) + "px");
+      el.style.setProperty("--c", pick(colors));
+      el.style.setProperty("--dx", random(-64, 64) + "px");
+      el.style.setProperty("--dy", random(-56, 56) + "px");
+      app.appendChild(el);
+      setTimeout(() => el.remove(), 760);
+    }
+  }
+
+  function next(x = innerWidth / 2, y = innerHeight / 2) {
+    if (typing) {
+      skip();
+      return;
+    }
+
+    index++;
+
+    if (index >= steps.length) {
+      final.classList.add("show");
+      return;
+    }
+
+    const step = steps[index];
+    face.textContent = step.face;
+    count.textContent = `${index + 1} / ${steps.length}`;
+    button.textContent = index === steps.length - 1 ? "النهاية" : "كمّلي";
+    hint.textContent = index < steps.length - 1 ? "" : "";
+
+    setStyle(step);
+    type(step.text);
+
+    if (step.special) dots(x, y, 14);
+    else if (!step.blank) dots(x, y, 8);
+
+    if (step.blank) {
+      bump("bump");
+    } else if ([7, 16, 20].includes(index)) {
+      bump("softshake");
+    } else {
+      bump("bump");
+    }
+  }
+
+  function reset() {
+    index = -1;
+    final.classList.remove("show");
+    count.textContent = `0 / ${steps.length}`;
+    button.textContent = "اضغطي على الورقة";
+    hint.textContent = "";
+    face.textContent = "(^_^)";
+    card.classList.remove("special");
+    document.querySelectorAll(".dot").forEach((el) => el.remove());
+    message.className = "message";
+    type("اضغطي على الورقة");
+  }
+
+  tapLayer.addEventListener("click", (e) => next(e.clientX, e.clientY));
+  tapLayer.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    next(touch.clientX, touch.clientY);
+  }, { passive: false });
+
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    next(innerWidth / 2, innerHeight / 2);
+  });
+
+  replay.addEventListener("click", (e) => {
+    e.stopPropagation();
+    reset();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.code === "Enter") {
+      e.preventDefault();
+      next(innerWidth / 2, innerHeight / 2);
+    }
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
